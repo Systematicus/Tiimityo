@@ -23,4 +23,3 @@ function showReportByStatus(allTasks) {
  
   return raportti;
 }
- 
