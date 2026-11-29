@@ -1,5 +1,5 @@
 // Funktiolla lisätään uusi tehtävä taulukkoon
-function addTask() {
+ function insertTask() {}
   const input = document.getElementById("taskName");
   const name = input.value.trim();
 
