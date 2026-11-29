@@ -62,7 +62,7 @@
       <div id="tasksList">Tasks are...</div>
     </section>
 
-    <!-- Päivitetään tehtävää-->
+    <!-- Päivitetään tehtävää -->
     <section>
       <h2>Update task</h2>
       <input type="text" id="updateTaskName" placeholder="Give task name" />
@@ -73,8 +73,9 @@
         <option value="Done">Done</option>
       </select>
 
-      <input type="button" value="Update task" onclick="updateTaskInformation()" />
+      <input type="button" value="Update task" onclick="updateTask()" />
     </section>
+
     <!-- Raportointi -->
     <section>
       <h2>Summary</h2>
@@ -82,17 +83,10 @@
       <div id="reportArea">Summary of tasks...</div>
     </section>
 
-<script>
+    <script>
       let tasks = [];
-
-      function insertTask() {}
-
-      function updateTaskInformation() {}
-
-      function refresh() {}
-
-      function showSummary() {}
     </script>
+
     <!-- JavaScript-tiedostot -->
     <script src="addTask.js"></script>
     <script src="refreshTaskList.js"></script>
