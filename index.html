@@ -68,8 +68,8 @@
       <input type="text" id="updateTaskName" placeholder="Give task name" />
 
       <select id="newStatus">
-        <option value="Not Started">Not started</option>
-        <option value="In Progress">In progress</option>
+        <option value="Not started">Not started</option>
+        <option value="In progress">In progress</option>
         <option value="Done">Done</option>
       </select>
 
@@ -83,15 +83,43 @@
     </section>
 
     <script>
+      // Kaikki tehtävät säilytetään tässä taulukossa ohjelman suorituksen ajan.
+      // Yksi tehtävä: { nimi, tila, luotu, paivitetty }
       let tasks = [];
 
-      function insertTask() {}
+      // Nappien käsittelijät on toteutettu omissa tiedostoissaan:
+      // insertTask() -> addTask.js
+      // updateTaskInformation() -> updateTask.js
+      // Tehtävälistan piirtää refreshList() -> refreshTaskList.js
 
-      function updateTaskInformation() {}
+      // "Show Summary" -napin käsittelijä
+      function showSummary() {
+        const raportti = showReportByStatus(tasks); // reports.js
+        const raporttiAlue = document.getElementById("reportArea");
 
-      function refresh() {}
+        if (raportti.yhteensa === 0) {
+          raporttiAlue.innerHTML = "Ei vielä tehtäviä.";
+          return;
+        }
 
-      function showSummary() {}
+        let viesti = "";
+        if (raportti.eiAloitettu / raportti.yhteensa > 0.5) {
+          viesti = "Sinulla on liikaa tekemättömiä tehtäviä";
+        } else if (raportti.valmis / raportti.yhteensa > 0.8) {
+          viesti = "Olet ollut ahkera";
+        } else {
+          viesti = "Mukavasti menee";
+        }
+
+        raporttiAlue.innerHTML =
+          "Not started: " + raportti.eiAloitettu + "<br />" +
+          "In progress: " + raportti.kesken + "<br />" +
+          "Done: " + raportti.valmis + "<br /><br />" +
+          "<strong>" + viesti + "</strong>";
+      }
+
+      // Näytetään tyhjä lista heti kun sivu on latautunut
+      window.addEventListener("load", refreshList);
     </script>
     <!-- JavaScript-tiedostot -->
     <script src="addTask.js"></script>
