@@ -16,5 +16,5 @@
   });
 
   input.value = "";
-  refreshList();
+ refresh() ;
 }
