@@ -7,12 +7,11 @@ function insertTask() {
   }
 
   tasks.push({
-    nimi: name,
-    tila: "Not Started",
-    paivitetty: new Date().toLocaleString(),
+    name: name,
+    status: "Not Started",
+    updated: new Date().toLocaleString(),
   });
 
   input.value = "";
-
-  document.getElementById("tasksList").innerHTML += "<p>" + name + " - Not Started</p>";
+  refreshList();
 }
