@@ -1,28 +1,18 @@
 //Funktio päivittää valitun tehtävän statustiedon sekä päivitysajankohdan
-function updateTaskInformation() {
+function updateTask() {
+  var nimi = document.getElementById("updateTaskName").value;
+  var uusiStatus = document.getElementById("newStatus").value;
+  var loytyi = false;
 
-  // Haetaan tehtävän nimi ja uusi status HTML-sivulta
-  const taskName = document.getElementById("updateTaskName").value;
-  const newStatus = document.getElementById("newStatus").value;
-
-  // Etsitään tehtävä taulukosta
-  for (let i = 0; i < tasks.length; i++) {
-
-    // Tarkistetaan vastaako tehtävän nimi käyttäjän antamaa nimeä
-    if (tasks[i].nimi === taskName) {
-
-      // Päivitetään tehtävän status
-      tasks[i].tila = newStatus;
-
-      // Tallennetaan päivitysajankohta
-      tasks[i].paivitetty = haeNykyinenAika();
-
-      refreshList();
-
-      return;
+  for (var i = 0; i < tasks.length; i++) {
+    if (tasks[i].name == nimi) {
+      tasks[i].status = uusiStatus;
+      tasks[i].updated = new Date().toLocaleString();
+      loytyi = true;
     }
   }
 
-  // Jos tehtävää ei löydy
-  alert("Task not found.");
+  if (loytyi == false) {
+    alert("Tehtävää ei löytynyt");
+  }
 }
