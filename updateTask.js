@@ -15,8 +15,8 @@ function updateTaskInformation() {
       tasks[i].tila = newStatus;
 
       // Tallennetaan päivitysajankohta
-      tasks[i].paivitetty = new Date().toLocaleString();
-      
+      tasks[i].paivitetty = haeNykyinenAika();
+
       refreshList();
 
       return;
