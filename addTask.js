@@ -10,11 +10,11 @@ function insertTask() {
 
   tasks.push({
     nimi: name,
-    tila: "Not Started",
-    luotu: new Date().toLocaleString(),
+    tila: "Not started",
+    luotu: haeNykyinenAika(),
     paivitetty: null
   });
 
   input.value = "";
-  refresh();
+  refreshList();
 }
