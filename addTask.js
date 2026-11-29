@@ -1,4 +1,4 @@
-function addTask() {
+function insertTask() {
   const input = document.getElementById("taskName");
   const name = input.value.trim();
 
@@ -13,4 +13,6 @@ function addTask() {
   });
 
   input.value = "";
+
+  document.getElementById("tasksList").innerHTML += "<p>" + name + " - Not Started</p>";
 }
