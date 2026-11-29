@@ -1,10 +1,16 @@
-//Funktio päivittää tehtävälistan (task list)
-function refresh() {
-  var teksti = "";
+// Funktio päivittää tehtävälistan (task list)
+function refreshList() {
+  const container = document.getElementById("tasksList");
 
-  for (var i = 0; i < tasks.length; i++) {
-    teksti = teksti + tasks[i].nimi + " - " + tasks[i].tila + " - " + tasks[i].paivitetty + "<br>";
+  if (tasks.length === 0) {
+    container.innerHTML = "No tasks yet.";
+    return;
   }
 
-  document.getElementById("tasksList").innerHTML = teksti;
+  let teksti = "";
+  for (let i = 0; i < tasks.length; i++) {
+    teksti += tasks[i].name + " - " + tasks[i].status + " - " + tasks[i].updated + "<br>";
+  }
+
+  container.innerHTML = teksti;
 }
