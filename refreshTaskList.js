@@ -1,6 +1,6 @@
 //Funktio päivittää tehtävälistan (task list)
 function refreshList() {
-  const listaAlue = document.getElementById("tasksName");
+  const listaAlue = document.getElementById("tasksList");
 
   // Jos tehtäviä ei ole, näytetään pelkkä teksti
   if (tasks.length === 0) {
