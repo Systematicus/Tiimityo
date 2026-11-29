@@ -87,14 +87,9 @@
       // Yksi tehtävä: { nimi, tila, luotu, paivitetty }
       let tasks = [];
 
-      // Nappien käsittelijät on toteutettu omissa tiedostoissaan:
-      // insertTask() -> addTask.js
-      // updateTaskInformation() -> updateTask.js
-      // Tehtävälistan piirtää refreshList() -> refreshTaskList.js
-
       // "Show Summary" -napin käsittelijä
       function showSummary() {
-        const raportti = showReportByStatus(tasks); // reports.js
+        const raportti = showReportByStatus(tasks);
         const raporttiAlue = document.getElementById("reportArea");
 
         if (raportti.yhteensa === 0) {
