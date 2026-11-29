@@ -1,4 +1,4 @@
-function insertTask() {
+function addTask() {
   const input = document.getElementById("taskName");
   const name = input.value.trim();
 
@@ -6,8 +6,11 @@ function insertTask() {
     return;
   }
 
-  tasks.push({ nimi: name, tila: "Not Started" });
-
-  document.getElementById("tasksList").innerHTML += "<p>" + name + " - Not Started</p>";
+  tasks.push({
+    nimi: name,
+    tila: "Not Started",
+    paivitetty: new Date().toLocaleString(),
+  });
 
   input.value = "";
+}
